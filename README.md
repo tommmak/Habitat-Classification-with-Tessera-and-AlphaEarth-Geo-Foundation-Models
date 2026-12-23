@@ -29,3 +29,20 @@ The notebook reads the GeoParquet files exported by the Datacube, Tessera, and A
 Main output is one held-out prediction table per model, with the predicted habitat class and class scores for each reference point in the shared test sample. It also reports precision, recall, F1, and average precision for all 14 habitat classes and provides a confusion matrix for each model. For each habitat class, the notebook reports the F1 difference between models and a 95% confidence intervals.
 
 ## Methods
+Five-fold spatial cross-validation
+
+The Datacube notebook builds a 50 × 50 km grid in ETRS-TM35FIN (EPSG:3067). Reference points that share a CID (site identifier) are assigned together to the grid cell containing their mean location. The grid cells are assigned to five folds with grouped cross-validation, so all points assigned to a cell stay in the same fold. Each fold serves once as the test set. Points in the other four folds are used for training. Test predictions from the five folds are pooled for the nationwide evaluation.
+The comparison of datasets reuses these fold assignments. In each fold, it excludes a training point if it shares a native raster pixel with any test point in any of the three predictor datasets. The same training exclusions are applied to all three classifiers.
+
+
+Numerical and categorical predictors
+
+The Datacube supplies 42 numerical bands and five categorical bands (dc_29, dc_42, dc_43, dc_45, and dc_47). Numerical values enter the Random Forest directly, with missing values kept as NaN. The categorical codes are converted to binary indicator columns using one-hot encoding. The encoder learns the categories from the training points of each fold and applies that encoding to the held-out points. Tessera's 128 features and AlphaEarth's 64 features enter their respective classifiers as numerical predictors.
+
+
+Random forest classification
+
+Each Random Forest combines 300 decision trees. A tree is trained on a sample drawn with replacement from the training points for that fold. At each split, the tree considers a random subset of the input features whose size is based on the square root of the total number of features (max_features="sqrt"). Each terminal node must contain at least three training samples (min_samples_leaf=3). Class weights are calculated separately for each tree from the class frequencies in its sample (class_weight="balanced_subsample"), giving more weight to underrepresented classes.
+
+The Datacube, Tessera, and AlphaEarth classifiers use the same Random Forest settings, including a fixed random seed of 42. A separate forest is fitted for each dataset and fold. For every held-out point, the forest averages the class scores from its trees and assigns the habitat class with the highest score. The notebook retains all class scores for evaluation, including the calculation of average precision.
+
