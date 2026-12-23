@@ -48,6 +48,7 @@ The Datacube, Tessera, and AlphaEarth classifiers use the same Random Forest set
 
 
 # References
-Brown, C. F., Kazmierski, M. R., Pasquarella, V. J., Rucklidge, W. J., Samsikova, M., Zhang, C., Shelhamer, E., Lahera, E., Wiles, O., Ilyushchenko, S., Gorelick, N., Zhang, L. L., Alj, S., Schechter, E., Askay, S., Guinan, O., Moore, R., Boukouvalas, A., & Kohli, P. (2025, July 29). AlphaEarth Foundations: An embedding field model for accurate and efficient global mapping from sparse label data. arXiv.org. https://arxiv.org/abs/2507.22291
-Z. Feng, C. Atzberger, S. Jaffer, J. Knezevic, S. Sormunen, R. Young, M.C. Lisaius, M. Immitzer, T. Jackson, J. Ball, D.A. Coomes, A. Madhavapeddy, A. Blake, S. Keshav (2025), TESSERA: Temporal Embeddings of Surface Spectra for Earth Representation and Analysis, To Appear, CVPR 2026. ArXiv reprint. https://arxiv.org/abs/2506.20380
+Brown, C. F., Kazmierski, M. R., Pasquarella, V. J., Rucklidge, W. J., Samsikova, M., Zhang, C., Shelhamer, E., Lahera, E., Wiles, O., Ilyushchenko, S., Gorelick, N., Zhang, L. L., Alj, S., Schechter, E., Askay, S., Guinan, O., Moore, R., Boukouvalas, A., & Kohli, P. (2025, July 29). AlphaEarth Foundations: An embedding field model for accurate and efficient global mapping from sparse label data. arXiv.org. https://arxiv.org/abs/2507.22291.
+
+Z. Feng, C. Atzberger, S. Jaffer, J. Knezevic, S. Sormunen, R. Young, M.C. Lisaius, M. Immitzer, T. Jackson, J. Ball, D.A. Coomes, A. Madhavapeddy, A. Blake, S. Keshav (2025), TESSERA: Temporal Embeddings of Surface Spectra for Earth Representation and Analysis, To Appear, CVPR 2026. ArXiv reprint. https://arxiv.org/abs/2506.20380.
 
