@@ -46,6 +46,19 @@ Each Random Forest combines 300 decision trees. A tree is trained on a sample dr
 
 The Datacube, Tessera, and AlphaEarth classifiers use the same Random Forest settings, including a fixed random seed of 42. A separate forest is fitted for each dataset and fold. For every held-out point, the forest averages the class scores from its trees and assigns the habitat class with the highest score. The notebook retains all class scores for evaluation, including the calculation of average precision.
 
+## Results & Discussion
+
+Across all three datasets the performance was similar. The Datacube reached 61.9% accuracy, and Tessera and AlphaEarth both reached 61.5%. AlphaEarth had the highest marco F1, which was slightly higher than the Datacube (0.408 vs. 0.404). All three datasets use Sentinel satellite data as a base dataset, meaning that they probably capture some of the same habitat characteristics. The Datacube also includes LiDAR-derived features, modelled flooding variables, and distances to water bodies.
+
+The results varied by habitat class. Datacube dataset overall performance was the highest overall accuracy of the three datasets. Only in class 63 Tessera achieved a higher F1 score when measured in 95 % confidence intervals. In the classes 61 and 11 both Tessera and AlphaEarth performance was clearly weaker than in the Datacube. In other classes the differences were small, but still in favor of the Datacube.
+
+The ground reference points are concentrated in flood-prone areas, where the Datacube’s modelled flooding variables may help distinguish between habitat types. The results are therefore most directly relevant to sites with similar flood conditions. Including reference points from less flood-prone areas would help assess whether the three datasets perform similarly across a wider range of habitats. A comparison of the Datacube with and without its flooding variables, using the same spatial test folds, would also help show how much those variables contribute to classification performance. Some classes (12, 37, 42) also had very few reference points, which makes their scores sensitive to individual predictions.
+
+Overall based on these results Tessera and AlphaEarth offer embedding datasets that are easy and ready to use. They can be espeacially useful in areas where local Datacube datsets are not available. For nationwide habitat prediction these first results feel promising. Further model tuning and a larger, more balanced set of field reference points would help to clarify how well the models perform across of habitats and regions.
+
+<img width="1004" height="819" alt="image" src="https://github.com/user-attachments/assets/0d145060-d306-471a-9906-e495f3572394" />
+
+
 
 # References
 Brown, C. F., Kazmierski, M. R., Pasquarella, V. J., Rucklidge, W. J., Samsikova, M., Zhang, C., Shelhamer, E., Lahera, E., Wiles, O., Ilyushchenko, S., Gorelick, N., Zhang, L. L., Alj, S., Schechter, E., Askay, S., Guinan, O., Moore, R., Boukouvalas, A., & Kohli, P. (2025). AlphaEarth Foundations: An embedding field model for accurate and efficient global mapping from sparse label data. arXiv.org. https://arxiv.org/abs/2507.22291.
